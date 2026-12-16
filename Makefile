@@ -2,6 +2,8 @@ export TARGET := iphone:clang:latest:15.0
 export ARCHS = arm64
 # export THEOS_PACKAGE_SCHEME = rootless
 
+PACKAGE_VERSION := $(shell sed -n 's/.*TP_VERSION @"\([0-9][0-9.]*\)".*/\1/p' TPVersion.h)
+
 INSTALL_TARGET_PROCESSES = Threads
 include $(THEOS)/makefiles/common.mk
 
